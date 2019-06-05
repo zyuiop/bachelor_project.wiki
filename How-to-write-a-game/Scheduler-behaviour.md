@@ -116,8 +116,9 @@ Branch(moreEnv = {}):
   state.nextRun <- 0
   state.stack <- []
   state.moreEnv <- moreEnv
-
 ```
+
+The `ComputeValue` and `ComputeAsBoolean` functions use operations, values, literals, variables, ... to compute and return a value. `ComputeAsBoolean` ensures that the returned value can be interpreted as a boolean.
 
 When a message arrives, the following function is executed:
 ```
