@@ -162,15 +162,14 @@ A `do` expression looks like this:
 ```
 do now "say hello"
 do "say I am " + characters.me.name
+do blocking "wait 10"
 ```
  
 It takes a string value, the command, and runs it. A command takes some time to execute. If the `now` keyword
 is present, this time will always be 0 (meaning the next expression will be executed the same tick). If not, the
-NPC program is paused for `duration` ticks (where `duration` is the time it took to run the command).
+NPC program is paused for `duration` ticks (where `duration` is the time it took to run the command). If the `blocking` keyword is present, the time will be spent as if the player did the action - meaning the player won't be able to do anything while a blocking command is in progress. If a command is both `now` and `blocking`, the program will continue immediately, but the player will still have to wait for the time the command took to play.
 
-A paused program can still react to interrupts (`when` and `on` clauses). The pause time is actually part of the state,
-meaning that when the program branches, the pause time is set to 0 for the new branch but kept aside so that it can be 
-recovered when coming back to the current branch.
+A paused program can still react to interrupts (`when` and `on` clauses). The pause time is actually part of the state, meaning that when the program branches, the pause time is set to 0 for the new branch but kept aside so that it can be recovered when coming back to the current branch.
 
 ## Set a variable to a value: `:=`
 
