@@ -7,7 +7,7 @@ Before writing your own levels, please make sure that you are up to date with th
 
 All the levels are in the `data` folder.
 Each level has its own folder, named `level-<i>` where `i` is the position of the level (level 1, level 2, ...).
-A level directory contains multiple files, that will all be parsed at once as a single long file.
+A level directory contains multiple `.txt` files, that will all be parsed at once as a single long file.
 
 ## File content
 
@@ -73,6 +73,7 @@ It **MUST** be provided **EXACTLY ONCE**.
 - `startTime` (int): The item that will be used as a currency 
 - `startText` (opt list): A text that will be printed when the level begins 
 - `endText` (opt list): A text that will be printed when the player successfully completes the level
+- `image` (opt string): the path to an image, relative to the program, that should be displayed in the level. You should not put the image in a level directory.
 
 The conditions syntax is the same than in programs. The environment provided is:
 - `time` (int): the current time of the day, in seconds
