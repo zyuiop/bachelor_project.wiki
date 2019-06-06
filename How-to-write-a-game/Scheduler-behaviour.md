@@ -109,7 +109,7 @@ RunInstruction(instruction):
     path <- ComputePath(instruction.lhs, env)
     value <- ComputeValue(instruction.rhs, env)
 
-    UpdatePath(env, path, value) -- will update the relevant value in the relevant entity
+    UpdatePath(env, path, value) -- will update the relevant value in the relevant character
   ElseIf instruction.type = "{}":
     instructions <- instruction.blockContent
 

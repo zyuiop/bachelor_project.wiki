@@ -11,7 +11,7 @@ A level directory contains multiple `.txt` files, that will all be parsed at onc
 
 ## File content
 
-The file syntax is quite simple. Usually, you define some kind of entity, using the following syntax:
+The file syntax is quite simple. Usually, you define some kind of entity with its properties, using the following syntax:
 
 ```
 [someEntity]
@@ -29,7 +29,7 @@ inventory.item = 12
 
 The entities keys syntax is simple. The name of the key is always provided in the description of the entity, down below. If you need to define sub-keys (for example, for maps), you can separate them using `.`. You can also have keys containing spaces, but in that case you have to wrap them using &#96;. 
 
-The entities values are of multiple types:
+The properties are of multiple types:
  - Simple litteral (string): it can be defined in three ways
      - Int litteral: an int value. Example: `key = 12`
      - String litteral: a string value, wrapped in quotes. Example `key = "value"`
@@ -48,7 +48,7 @@ The entities values are of multiple types:
    ```
  - Inventory: a special map, where keys are interpreted as item names, and values as quantities.
 
-There is, however, a special type of entity: the program. A program is defined as follow:
+There is, however, a special type of property: the program. A program is defined as follow:
 
 ``` 
 [programStart]
@@ -184,10 +184,10 @@ A character in the game.
 
 Types:
 - `npc` / `ppc`: a programmable NPC that cannot (respectively can) be taken control of
-  - `attr` (map): attributes to give to the entity (can be set and read from programs, locks, and level conditions)
+  - `attr` (map): attributes to give to the character (can be set and read from programs, locks, and level conditions)
   - must be followed by a program block (defined before), to describe the behaviour of the program
-- `invisible`: a programmable NPC that is invisible. The main difference with a standard NPC is that the `say` action sends system messages instead of sending actual messages, and that room movements are not sent to other entities. 
-  - `attr` (map): attributes to give to the entity (can be set and read from programs, locks, and level conditions)
+- `invisible`: a programmable NPC that is invisible. The main difference with a standard NPC is that the `say` action sends system messages instead of sending actual messages, and that room movements are not sent to other characters. 
+  - `attr` (map): attributes to give to the character (can be set and read from programs, locks, and level conditions)
   - must be followed by a program block (defined before), to describe the behaviour of the program
 - `trader`: a NPC that trades items against the level currency
   - `price` (inventory): an inventory in which the items quantities actually represent the prices of the items. All the priced items must also be in the character inventory to be sold. 

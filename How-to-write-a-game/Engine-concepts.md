@@ -9,7 +9,7 @@ The engine was made to allow anyone to write their own games with little code. I
 A game is made of multiple levels. When the player plays the game, he first plays the first level, then the second, than
 the third, and etc until there is no more level to play.
 
-When a level start, all the entities of the level are instantiated and spawned, and the clock starts ticking. The player
+When a level start, all the characters of the level are instantiated and spawned, and the clock starts ticking. The player
 is presented with a small message, providing him the context and the situation.
 
 The level defines two conditions: the success condition, and the failure condition. These conditions are evaluated after 

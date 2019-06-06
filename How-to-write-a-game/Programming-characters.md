@@ -229,8 +229,10 @@ Some node names contain spaces or special characters. You can refer to them usin
 ```first_node.`Space Node Name`.leaf```
 
 Some nodes can be represented as lists. To access a given element in a list, use the following syntax:
-```list_node.`0`
-```.
+```
+list_node.`0`
+```
+
 You can indeed replace 0 with any index in the list.
 If a given value doesn't exist, it will be resolved to `null`. Beware, as `null` values can cause the program to crash
 if they are used in integer comparisons, for example. 
@@ -253,9 +255,9 @@ Some node types are redundant in the environments. Here are their main propertie
 - `character`: represents a character in the game
      - `name` (`string`): the name of the character
      - `attributes`: a node with only leaves, that can be freely set. See the attributes as variables of a character.
-     - `inventory` (`inventory`): the entity inventory
-     - `currentRoom` (`room`): the room the entity is in
-     - `currentPosition` (`string`): the current position of the entity in the room (cardinal point)
+     - `inventory` (`inventory`): the character inventory
+     - `currentRoom` (`room`): the room the character is in
+     - `currentPosition` (`string`): the current position of the character in the room (cardinal point)
      - `currentOpenInventory` (`list`): a list, containing either 0 or 1 inventory, corresponding to the inventory the character is interacting with
      - `activeRequests` (`list`): a list of `message`, the requests not yet answered
 - `room`: a room in the game
@@ -276,7 +278,7 @@ Some node types are redundant in the environments. Here are their main propertie
           - `RoomMovement`: somebody entered or left the room
                - `sentBy` (`character`): the character that entered or left
                - `entering` (`boolean`): if `true` the character entered the room, if `false` it left.
-          - `TakenControl` or `ReleasedControl`: a player took/released control of this entity
+          - `TakenControl` or `ReleasedControl`: a player took/released control of this character
                - `sentBy` (`character`): the player who took/released control
           - `SwitchChangeState`: a switch in the room changed state
                - `switchId` (`string`): the id of the switch
@@ -302,7 +304,7 @@ maximum value)
         - `rooms`: a map of the rooms, where the key is the id of the room and the value is a `room`
      - `registry`: a registry of all the characters in the game
           - `player` (`character`): the player
-          - `entities`: a list of all the characters in the game
+          - `characters`: a list of all the characters in the game
  
 ### Character environment
 
