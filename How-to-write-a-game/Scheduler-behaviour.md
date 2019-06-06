@@ -72,6 +72,19 @@ CreateEnvironment(moreEnv):
 
   return environment
 
+Schedule(inst):
+  state.stack.push(inst)
+
+Branch(moreEnv <- {}):
+  states.push(state)
+  state <- {}
+  state.nextRun <- 0
+  state.stack <- []
+  state.moreEnv <- moreEnv
+
+UnBranch():
+  state <- states.pop()
+
 RunInstruction(instruction):
   env <- CreateEnvironment()
 
@@ -104,18 +117,7 @@ RunInstruction(instruction):
       Schedule(instructions[i])
 
 
-Schedule(inst):
-  state.stack.push(inst)
 
-UnBranch():
-  state = states.pop()
-
-Branch(moreEnv = {}):
-  states.push(state)
-  state <- {}
-  state.nextRun <- 0
-  state.stack <- []
-  state.moreEnv <- moreEnv
 ```
 
 The `ComputeValue` and `ComputeAsBoolean` functions use operations, values, literals, variables, ... to compute and return a value. `ComputeAsBoolean` ensures that the returned value can be interpreted as a boolean.
