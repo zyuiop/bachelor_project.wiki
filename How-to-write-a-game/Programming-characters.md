@@ -91,6 +91,32 @@ example, to react to both taking control and releasing control, you can write `o
 The second, optional, parameter defines the priority of the block. If multiple `on` react to the same event, they 
 will be scheduled in order, highest priority first.
 
+List of events with their respective environment:
+- `TalkingMessage`: somebody in the room talked
+     - `sentBy` (`character`): the character that sent the message
+     - `content` (`string`): the message sent
+- `SystemMessage`: a message sent by the system (i.e. "The sun rises", ...)
+     - `content` (`string`): the message sent
+- `RoomMovement`: somebody entered or left the room
+     - `sentBy` (`character`): the character that entered or left
+     - `entering` (`boolean`): if `true` the character entered the room, if `false` it left.
+- `TakenControl` or `ReleasedControl`: a player took/released control of this character
+     - `sentBy` (`character`): the player who took/released control
+- `SwitchChangeState`: a switch in the room changed state
+     - `switchId` (`string`): the id of the switch
+     - `sourceState` (`string`): the previous state of the switch
+     - `targetState` (`string`): the new state of the switch
+- `InventoryTradeRequest`: a trade request
+     - `sentBy` (`character`): the character that sent the request
+     - `target` (`character`): the character that received the request
+     - `sentItems` (`inventory`): the items that `sentBy` wants to give to `target`
+     - `requestedItems` (`inventory`): the items that `sentBy` wants `target` to provide
+- `TradeRequestResult`: the result of a trade request
+     - `request` (`InventoryTradeRequest`): the initial request
+     - `success` (`boolean`): `true` if the trade was accepted, `false` if it wasn't
+
+The catched event will be reachable from the code as `trigger`.
+
 ## Interrupts management for `on` and `when`
 
 The script runner keeps a stack of running states. When a `on` or `when` expression runs, branching occurs. It means the
@@ -267,31 +293,6 @@ Some node types are redundant in the environments. Here are their main propertie
      - `ambient` (`string`): the ambient text of the room
      - `describe` (`string`): the complete description of the room
      - `switches`: a node containing a leaf for each switch in the room. The leaf contains the switch value, and not the switch itself.
-- `message`: a signal sent between characters.
-     - `__name` (`string`): the name of the message 
-     - There are different types of `message`. Here is their names, that can be used for the `on` interrupt and compared with the `__name` property.
-          - `TalkingMessage`: somebody in the room talked
-               - `sentBy` (`character`): the character that sent the message
-               - `content` (`string`): the message sent
-          - `SystemMessage`: a message sent by the system (i.e. "The sun rises", ...)
-               - `content` (`string`): the message sent
-          - `RoomMovement`: somebody entered or left the room
-               - `sentBy` (`character`): the character that entered or left
-               - `entering` (`boolean`): if `true` the character entered the room, if `false` it left.
-          - `TakenControl` or `ReleasedControl`: a player took/released control of this character
-               - `sentBy` (`character`): the player who took/released control
-          - `SwitchChangeState`: a switch in the room changed state
-               - `switchId` (`string`): the id of the switch
-               - `sourceState` (`string`): the previous state of the switch
-               - `targetState` (`string`): the new state of the switch
-          - `InventoryTradeRequest`: a trade request
-               - `sentBy` (`character`): the character that sent the request
-               - `target` (`character`): the character that received the request
-               - `sentItems` (`inventory`): the items that `sentBy` wants to give to `target`
-               - `requestedItems` (`inventory`): the items that `sentBy` wants `target` to provide
-          - `TradeRequestResult`: the result of a trade request
-               - `request` (`InventoryTradeRequest`): the initial request
-               - `success` (`boolean`): `true` if the trade was accepted, `false` if it wasn't
 
 The following nodes are present in all the environments
  
@@ -313,7 +314,9 @@ maximum value)
     - `characters.player` is a shortcut to the player, even if he is not in the room
 - `room`: the room details
 - all the attributes of the character are mapped directly to the top level
-- if you are in a `on` block, the currently ran interrupt is in the `trigger` node and is a `message`.
+- if you are in a `on` block, the currently ran interrupt is in the `trigger` node and is a `message`. 
+Its content depends on the handled message (see in the description of the `on` block for a complete list).
+The additional value `__name` (`string`) contains the name of the message (its type).
 
 ### Condition environment
 
