@@ -75,7 +75,7 @@ It **MUST** be provided **EXACTLY ONCE**.
 - `endText` (opt list): A text that will be printed when the player successfully completes the level
 - `image` (opt string): the path to an image, relative to the program, that should be displayed in the level. You should not put the image in a level directory.
 
-The conditions syntax is the same than in programs. See [Programming-characters.md](Programming) for more details on this, as well as the available environment for you to use.
+The conditions syntax is the same than in programs. See [Programming](https://github.com/zyuiop/bachelor_project/wiki/Programming-characters) for more details on this, as well as the available environment for you to use.
 
 ### `player`
 
@@ -149,7 +149,7 @@ Available types:
    - `condition` (string): a program condition to open the door (a condition is an instruction that resolves as a boolean value, see programming guide)
    - `message` (string): the message to print to the player when the condition is not fulfilled. 
     
-The conditions syntax is the same than in programs. See [Programming-characters.md](Programming) for more details on this, as well as the available environment for you to use.
+The conditions syntax is the same than in programs. See [Programming](https://github.com/zyuiop/bachelor_project/wiki/Programming-characters) for more details on this, as well as the available environment for you to use.
 
 ### `door`
 
@@ -162,7 +162,7 @@ A connexion between two rooms.
 - `doorType` (string): the type of the door, defined via a `[doortype]` entity.
 - `openCondition` (opt string): the condition to open the door, as in programs.
 
-The conditions syntax is the same than in programs. See [Programming-characters.md](Programming) for more details on this, as well as the available environment for you to use.
+The conditions syntax is the same than in programs. See [Programming](https://github.com/zyuiop/bachelor_project/wiki/Programming-characters) for more details on this, as well as the available environment for you to use.
 
 ### `routine` 
 

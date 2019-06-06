@@ -1,11 +1,11 @@
 ## Play
 
-- [How to play](How-to-play%3F.md)
+- [How to play](https://github.com/zyuiop/bachelor_project/wiki/How-to-play%3F)
 
 ## Make a game
 
-- [Engine Concepts](How-to-write-a-game/Engine-concepts.md)
-- [Writing Levels](How-to-write-a-game/Writing-levels.md)
-- [Programming](How-to-write-a-game/Programming-characters.md)
-- [Scheduler behavior](How-to-write-a-game/Scheduler-behaviour.md)
-- [Extending the engine](How-to-write-a-game/Engine-extensions.md)
+- [Engine Concepts](https://github.com/zyuiop/bachelor_project/wiki/Engine-concepts)
+- [Writing Levels](https://github.com/zyuiop/bachelor_project/wiki/Writing-levels)
+- [Programming](https://github.com/zyuiop/bachelor_project/wiki/Programming-characters)
+- [Scheduler behavior](https://github.com/zyuiop/bachelor_project/wiki/Scheduler-behaviour)
+- [Extending the engine](https://github.com/zyuiop/bachelor_project/wiki/Engine-extensions)
