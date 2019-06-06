@@ -3,7 +3,7 @@ Scheduler behaviour
 
 The scheduler is the part of the engine that runs the programs of the NPCs and the routines. Its basic unit is the tick, with 1 tick = 1 second. It keeps track of the time, and each time a second passes, it is responsible for running the tasks and programs that need to be ran.
 
-## Scheduler
+## Scheduler
 
 The scheduler contains tasks. A task consists of some code to run, and the time in ticks at which this code should run. When some time passes, because a player did an action or a NPC, the scheduler will iterate over the tasks and run the ones that should be ran.
 

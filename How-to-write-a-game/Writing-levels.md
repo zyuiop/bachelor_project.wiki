@@ -75,12 +75,7 @@ It **MUST** be provided **EXACTLY ONCE**.
 - `endText` (opt list): A text that will be printed when the player successfully completes the level
 - `image` (opt string): the path to an image, relative to the program, that should be displayed in the level. You should not put the image in a level directory.
 
-The conditions syntax is the same than in programs. The environment provided is:
-- `time` (int): the current time of the day, in seconds
-- `totalTime` (int): the total time of the level, in seconds
-- `characters` (map): all the characters of the game, mapped by their display name. The player has an alias (`characters.player`)
-- `rooms` (map): all the rooms, mapped by their id
-- `state` (object): the state of the game
+The conditions syntax is the same than in programs. See [Programming-characters.md](Programming) for more details on this, as well as the available environment for you to use.
 
 ### `player`
 
@@ -154,6 +149,8 @@ Available types:
    - `condition` (string): a program condition to open the door (a condition is an instruction that resolves as a boolean value, see programming guide)
    - `message` (string): the message to print to the player when the condition is not fulfilled. 
     
+The conditions syntax is the same than in programs. See [Programming-characters.md](Programming) for more details on this, as well as the available environment for you to use.
+
 ### `door`
 
 A connexion between two rooms.
@@ -164,6 +161,8 @@ A connexion between two rooms.
 - `rightPos` (string): the position of the door in the right room (cardinal direction)
 - `doorType` (string): the type of the door, defined via a `[doortype]` entity.
 - `openCondition` (opt string): the condition to open the door, as in programs.
+
+The conditions syntax is the same than in programs. See [Programming-characters.md](Programming) for more details on this, as well as the available environment for you to use.
 
 ### `routine` 
 
@@ -185,7 +184,10 @@ A character in the game.
 
 Types:
 - `npc` / `ppc`: a programmable NPC that cannot (respectively can) be taken control of
-  - `attr` (map): attributes to give to the entity (can be set and read from programs, doors, and level conditions)
+  - `attr` (map): attributes to give to the entity (can be set and read from programs, locks, and level conditions)
+  - must be followed by a program block (defined before), to describe the behaviour of the program
+- `invisible`: a programmable NPC that is invisible. The main difference with a standard NPC is that the `say` action sends system messages instead of sending actual messages, and that room movements are not sent to other entities. 
+  - `attr` (map): attributes to give to the entity (can be set and read from programs, locks, and level conditions)
   - must be followed by a program block (defined before), to describe the behaviour of the program
 - `trader`: a NPC that trades items against the level currency
   - `price` (inventory): an inventory in which the items quantities actually represent the prices of the items. All the priced items must also be in the character inventory to be sold. 

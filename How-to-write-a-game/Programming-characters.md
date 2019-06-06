@@ -321,5 +321,5 @@ This environment runs all the conditions defined in the level files (success, fa
     - `characters.player` is a shortcut to the player
 - `rooms`: a map of all the rooms of the game. To access a given room, access `rooms.idOfTheRoom`
 
-If the condition is relative to a lock, the character trying to open the lock is mapped to `self`
+If the condition is relative to a lock, the character trying to open the lock is mapped to `self`. The same thing applies for room opening conditions.
     
