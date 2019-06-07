@@ -277,7 +277,8 @@ and `"leaf3" in node` resolves to false.
 ### Common pieces
 
 Some node types are redundant in the environments. Here are their main properties:
-- `inventory`: a node with one leaf per item in the inventory. The leaf value will be the amount available.
+- `inventory`:
+     - `content`: a node with one leaf per item in the inventory. The leaf value will be the amount available.
 - `character`: represents a character in the game
      - `name` (`string`): the name of the character
      - `attributes`: a node with only leaves, that can be freely set. See the attributes as variables of a character.

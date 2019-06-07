@@ -102,7 +102,7 @@ A room can also contain multiple items. An item is something the characters can 
 #### `item`
 
 - `type` (string): the type of item (see below)
-- `position` (string): the position of the item in the room (Center or a cardinal orientation: South, East, ...) (optional for `book`)
+- `position` (string): the position of the item in the room (Center or a cardinal orientation: South, East, ...) (optional for `book` and `descriptive`)
 - `name` (string): the name of the item, displayed to the player and used internally in programs
 
 Depending on the type, there are more properties:
@@ -112,7 +112,8 @@ Depending on the type, there are more properties:
     - `states` (list): all the states this switch can have, in order (if you have 4 states, transitions will always be 1 -> 2 -> 3 -> 4 -> 1 -> 2 ...). 
     - `transitions` (map): the messages displayed when the state changes. The values should be the text displayed when the switch takes the key state.
     - `id` (string): an id for the item, used in programs to find it easily. It should be unique.
-    - `time` (optional int): the time (in seconds) it takes to use the switch
+    - `time` (optional int): the time (in seconds) it takes to use the switch¨
+    - `infinite` (opt boolean, default true): if true, when the switch reaches its last state, it can go back to the first one
 - `type == descriptive`: the item will simply show a text when used
     - `time` (optional int): the time (in seconds) it takes to use the switch
     - `lore` (string): the text to print when the item is used
